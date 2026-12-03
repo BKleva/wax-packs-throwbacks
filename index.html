@@ -71,7 +71,6 @@
   <!-- Preconnect to speed up external origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://epurodwmtnwasgjwsdwy.supabase.co" crossorigin />
   <!-- Preload hero background image so it's fetched before CSS applies it -->
   <link rel="preload" href="wpt3.jpeg" as="image" />
@@ -84,7 +83,6 @@
     document.addEventListener('DOMContentLoaded', () => window.scrollTo(0, 0));
     window.addEventListener('load', () => window.scrollTo(0, 0));
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1874,104 +1872,6 @@
       line-height: 1;
     }
 
-    /* ── ADMIN PANEL ── */
-    #admin-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      z-index: 9000;
-      align-items: center;
-      justify-content: center;
-    }
-    #admin-overlay.open { display: flex; }
-    #admin-panel {
-      background: #fff;
-      border-radius: 12px;
-      width: 92vw;
-      max-width: 780px;
-      max-height: 88vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    #admin-header {
-      background: var(--navy);
-      color: var(--yellow);
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: 2px;
-      flex-shrink: 0;
-    }
-    #admin-close {
-      background: none;
-      border: none;
-      color: var(--yellow);
-      font-size: 1.6rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-    #admin-tabs {
-      display: flex;
-      border-bottom: 2px solid #eee;
-      flex-shrink: 0;
-    }
-    .admin-tab {
-      flex: 1;
-      padding: 0.75rem;
-      border: none;
-      background: none;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #999;
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
-    }
-    .admin-tab.active { color: var(--navy); border-bottom-color: var(--yellow); }
-    #admin-body { overflow-y: auto; padding: 1.5rem; flex: 1; }
-    .admin-section { display: none; }
-    .admin-section.active { display: block; }
-    .admin-form-row { margin-bottom: 1rem; }
-    .admin-form-row label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #555; margin-bottom: 4px; }
-    .admin-form-row input, .admin-form-row textarea, .admin-form-row select {
-      width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; font-family: inherit;
-    }
-    .admin-form-row textarea { min-height: 70px; resize: vertical; }
-    .admin-btn {
-      background: var(--navy); color: var(--yellow); border: none; padding: 0.6rem 1.4rem;
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.85rem;
-      letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; cursor: pointer;
-    }
-    .admin-btn.secondary { background: #eee; color: #333; }
-    .admin-btn.danger { background: #c0392b; color: #fff; }
-    .admin-card-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
-    .admin-card-item {
-      border: 1px solid #e0e0e0; border-radius: 8px; padding: 0.75rem 1rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .admin-card-item .aci-info { flex: 1; min-width: 0; }
-    .admin-card-item .aci-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
-    .admin-card-item .aci-sub { font-size: 0.78rem; color: #888; }
-    .admin-card-item .aci-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .admin-divider { border: none; border-top: 2px solid #eee; margin: 1.5rem 0; }
-    .admin-subtitle { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); margin-bottom: 1rem; }
-    .gallery-grid-admin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1rem; }
-    .gallery-grid-admin .gai-thumb { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #eee; }
-    .gallery-grid-admin .gai-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-grid-admin .gai-del { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .gallery-grid-admin .gai-order-input { position: absolute; bottom: 4px; left: 4px; width: 38px; background: rgba(0,0,0,0.65); color: #fff; border: 1px solid rgba(255,255,255,0.4); border-radius: 4px; font-size: 11px; font-weight: 700; text-align: center; padding: 2px 3px; }
-    #admin-login { padding: 2rem; text-align: center; }
-    #admin-login h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 1.5rem; }
-    #admin-login input { width: 100%; max-width: 320px; padding: 0.6rem 1rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; margin-bottom: 0.75rem; display: block; margin-left: auto; margin-right: auto; }
-    #admin-login-err { color: #c0392b; font-size: 0.8rem; margin-top: 0.5rem; }
   </style>
 </head>
 <body>
@@ -2090,7 +1990,7 @@
         <p class="section-label" style="padding-left:0">Photos</p>
         <h2 class="section-title" style="margin-bottom:0">From the <span class="accent">Gallery</span></h2>
       </div>
-      <a href="https://www.instagram.com/waxpacksandthrowbacks/" target="_blank" class="insta-handle">
+      <a href="https://www.instagram.com/waxpacksandthrowbacks/" target="_blank" rel="noopener noreferrer" class="insta-handle">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="flex-shrink:0"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
         @waxpacksandthrowbacks
       </a>
@@ -2187,6 +2087,38 @@
   </section>
 
   <!-- VISIT -->
+  <!-- FAQ -->
+  <style>
+    .swfaq { background:#0D1B2A; color:#ffffff; padding:clamp(3rem,7vw,5rem) clamp(1rem,4vw,2rem); }
+    .swfaq-wrap { max-width:820px; margin:0 auto; }
+    .swfaq h2 { font-family:'Bebas Neue',Impact,sans-serif; font-size:clamp(1.9rem,5vw,2.8rem); line-height:1.1; margin:0 0 .4rem; color:#ffffff; }
+    .swfaq .swfaq-sub { color:rgba(255,255,255,.75); margin:0 0 1.8rem; }
+    .swfaq-item { border-top:1px solid rgba(255,255,255,.18); }
+    .swfaq-item:last-of-type { border-bottom:1px solid rgba(255,255,255,.18); }
+    .swfaq-item summary { cursor:pointer; list-style:none; padding:1.05rem 2.2rem 1.05rem 0; font-weight:700; font-size:1.05rem; position:relative; }
+    .swfaq-item summary::-webkit-details-marker { display:none; }
+    .swfaq-item summary::after { content:'+'; position:absolute; right:.2rem; top:50%; transform:translateY(-50%); font-size:1.5rem; line-height:1; color:#F5C518; }
+    .swfaq-item[open] summary::after { content:'\2212'; }
+    .swfaq-item summary:focus-visible { outline:2px solid #F5C518; outline-offset:3px; }
+    .swfaq-a { padding:0 0 1.2rem; color:rgba(255,255,255,.75); line-height:1.65; }
+    .swfaq-a a, .swfaq-note a { color:#F5C518; }
+    .swfaq-note { margin-top:1.4rem; font-size:.88rem; color:rgba(255,255,255,.75); }
+  </style>
+  <section class="swfaq" id="faq" aria-labelledby="faq-title">
+    <div class="swfaq-wrap">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <p class="swfaq-sub">Quick answers. Still have a question? Just reach out.</p>
+      <details class="swfaq-item"><summary>Where are you, and when are you open?</summary><div class="swfaq-a">We&rsquo;re at 199 New Rd, Unit 16-17, Linwood, NJ 08221. Our regular hours are listed in the Visit section below. Hours can change for holidays and events, so call <a href="tel:+16092882927">(609) 288-2927</a> if you&rsquo;re making a special trip.</div></details>
+      <details class="swfaq-item"><summary>Do you buy collections?</summary><div class="swfaq-a">Yes, we buy collections of all sizes. Bring it in, or call ahead for a large collection so we can set aside time. Offers are made at the store&rsquo;s discretion and are based on the market that day.</div></details>
+      <details class="swfaq-item"><summary>Can you tell me what my cards are worth?</summary><div class="swfaq-a">We&rsquo;re happy to take a look. Anything we say about value is our opinion based on current market information. It isn&rsquo;t a guarantee of what anyone will pay, and it isn&rsquo;t investment advice.</div></details>
+      <details class="swfaq-item"><summary>Can you help me get cards graded?</summary><div class="swfaq-a">Yes. We&rsquo;ll guide you through submitting cards to independent grading companies such as PSA, BGS and SGC. Those companies decide the grade and the turnaround time, so we can&rsquo;t guarantee either.</div></details>
+      <details class="swfaq-item"><summary>Can I buy online?</summary><div class="swfaq-a">Yes. Use the Shop Inventory section to browse and check out. You can choose free in-store pickup or have your order shipped by USPS, with shipping calculated at checkout.</div></details>
+      <details class="swfaq-item"><summary>How do pack breaks work?</summary><div class="swfaq-a">In a group break, sealed product is opened live and the cards are split among the people who bought spots. Pack contents are random, so no one can promise what will come out or what it will be worth.</div></details>
+      <details class="swfaq-item"><summary>Do you host birthday parties?</summary><div class="swfaq-a">Yes. Send us a request from our <a href="/birthday.html">birthday party page</a>. Your party is booked once we confirm the date, details and price with you.</div></details>
+      <p class="swfaq-note">Prices, inventory, events and hours can change without notice. See our <a href="/legal.html">Terms, Disclaimers &amp; Privacy</a>.</p>
+    </div>
+  </section>
+
   <section class="visit" id="visit">
     <div class="container">
       <p class="section-label">Come See Us</p>
@@ -2285,7 +2217,7 @@
         </div><!-- /.social-links -->
       </div><!-- /.footer-bottom-row1 -->
       <div class="footer-bottom-row2">
-        <a href="https://shoreworkswebsolutions.com" target="_blank" class="sw-credit" title="Shore Works Web Solutions">
+        <a href="https://shoreworkswebsolutions.com" target="_blank" rel="noopener noreferrer" class="sw-credit" title="Shore Works Web Solutions">
           <span>Site by</span>
           <img src="shoreworks_logo.png" alt="Shore Works Web Solutions" class="sw-logo" />
         </a>
@@ -2329,122 +2261,6 @@
     <div id="lightbox-caption"></div>
   </div>
 
-  <!-- ADMIN OVERLAY -->
-  <div id="admin-overlay">
-    <div id="admin-panel">
-      <div id="admin-header">
-        <span>⚙ Admin Panel</span>
-        <button id="admin-close">✕</button>
-      </div>
-
-      <!-- LOGIN -->
-      <div id="admin-login">
-        <h3>Admin Login</h3>
-        <input type="text" id="admin-email" placeholder="Username" autocomplete="username" />
-        <input type="password" id="admin-password" placeholder="Password" autocomplete="current-password" />
-        <button class="admin-btn" id="admin-login-btn">Sign In</button>
-        <div id="admin-login-err"></div>
-      </div>
-
-      <!-- TABS + BODY (hidden until logged in) -->
-      <div id="admin-main" style="display:none;flex-direction:column;flex:1;overflow:hidden">
-        <div id="admin-tabs">
-          <button class="admin-tab active" data-tab="gallery">Gallery</button>
-          <button class="admin-tab" data-tab="staff">Staff</button>
-          <button class="admin-tab" data-tab="events">Events</button>
-          <button class="admin-tab" data-tab="hours">Hours</button>
-        </div>
-        <div id="admin-body">
-
-          <!-- GALLERY TAB -->
-          <div class="admin-section active" id="tab-gallery">
-            <div class="admin-subtitle" style="display:flex;align-items:center;justify-content:space-between;">
-              Gallery Photos
-              <button class="admin-btn secondary" style="font-size:0.75rem;padding:5px 12px;" id="gal-save-order-btn">Save Order</button>
-            </div>
-            <div style="font-size:0.75rem;color:#888;margin-bottom:0.6rem;">Set a number on each photo to control display order (lower = first).</div>
-            <div class="gallery-grid-admin" id="adminGalleryGrid"></div>
-            <span id="gal-order-status" style="font-size:0.8rem;color:green;display:block;margin-bottom:0.5rem;"></span>
-            <hr class="admin-divider" />
-            <div class="admin-subtitle">Upload New Photo</div>
-            <div class="admin-form-row">
-              <label>Photo</label>
-              <input type="file" id="gal-file" accept="image/*" />
-            </div>
-            <div class="admin-form-row">
-              <label>Caption</label>
-              <input type="text" id="gal-caption" placeholder="e.g. Fresh 2024 Topps just dropped!" />
-            </div>
-            <div class="admin-form-row">
-              <label>Category</label>
-              <select id="gal-category">
-                <option>general</option>
-                <option>baseball</option>
-                <option>basketball</option>
-                <option>football</option>
-                <option>pokemon</option>
-                <option>graded</option>
-                <option>vintage</option>
-              </select>
-            </div>
-            <button class="admin-btn" id="gal-upload-btn">Upload Photo</button>
-            <span id="gal-status" style="font-size:0.8rem;margin-left:1rem;color:green;"></span>
-          </div>
-
-          <!-- STAFF TAB -->
-          <div class="admin-section" id="tab-staff">
-            <div class="admin-subtitle">Current Staff</div>
-            <div class="admin-card-list" id="adminStaffList"></div>
-            <hr class="admin-divider" />
-            <div class="admin-subtitle" id="staff-form-title">Add Staff Member</div>
-            <input type="hidden" id="staff-edit-id" />
-            <div class="admin-form-row"><label>Name</label><input type="text" id="staff-name" placeholder="Full Name" /></div>
-            <div class="admin-form-row"><label>Role</label><input type="text" id="staff-role" placeholder="e.g. Owner & Head Buyer" /></div>
-            <div class="admin-form-row"><label>Bio</label><textarea id="staff-bio" placeholder="Short bio..."></textarea></div>
-            <div class="admin-form-row"><label>Specialty</label><input type="text" id="staff-specialty" placeholder="e.g. Vintage Baseball" /></div>
-            <div class="admin-form-row"><label>Specialty Icon</label><input type="text" id="staff-icon" placeholder="e.g. ⚾" /></div>
-            <div class="admin-form-row"><label>Photo (upload)</label><input type="file" id="staff-photo-file" accept="image/*" /></div>
-            <div class="admin-form-row"><label>Sort Order</label><input type="number" id="staff-order" value="0" /></div>
-            <div style="display:flex;gap:0.5rem;">
-              <button class="admin-btn" id="staff-save-btn">Save</button>
-              <button class="admin-btn secondary" id="staff-cancel-btn" style="display:none">Cancel</button>
-            </div>
-            <span id="staff-status" style="font-size:0.8rem;margin-left:1rem;color:green;"></span>
-          </div>
-
-          <!-- EVENTS TAB -->
-          <div class="admin-section" id="tab-events">
-            <div class="admin-subtitle">Current Events</div>
-            <div class="admin-card-list" id="adminEventsList"></div>
-            <hr class="admin-divider" />
-            <div class="admin-subtitle" id="event-form-title">Add Event</div>
-            <input type="hidden" id="event-edit-id" />
-            <div class="admin-form-row"><label>Title</label><input type="text" id="event-title" placeholder="Event name" /></div>
-            <div class="admin-form-row"><label>Date (e.g. Jul 12)</label><input type="text" id="event-date" placeholder="Jul 12" /></div>
-            <div class="admin-form-row"><label>Time</label><input type="text" id="event-time" placeholder="e.g. 6:00 PM" /></div>
-            <div class="admin-form-row"><label>Description</label><textarea id="event-desc" placeholder="Event details..."></textarea></div>
-            <div class="admin-form-row"><label>Badge Label</label><input type="text" id="event-badge" placeholder="e.g. Live Break" /></div>
-            <div style="display:flex;gap:0.5rem;">
-              <button class="admin-btn" id="event-save-btn">Save</button>
-              <button class="admin-btn secondary" id="event-cancel-btn" style="display:none">Cancel</button>
-            </div>
-            <span id="event-status" style="font-size:0.8rem;margin-left:1rem;color:green;"></span>
-          </div>
-
-          <!-- HOURS TAB -->
-          <div class="admin-section" id="tab-hours">
-            <div class="admin-subtitle">Store Hours</div>
-            <div style="font-size:0.75rem;color:#888;margin-bottom:1rem;">Edit the hours for each day, then click Save Hours.</div>
-            <div id="adminHoursList"></div>
-            <button class="admin-btn" id="hours-save-btn" style="margin-top:0.5rem;">Save Hours</button>
-            <span id="hours-status" style="font-size:0.8rem;margin-left:1rem;color:green;"></span>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- END ADMIN OVERLAY -->
 
   <script>
     // Back to top
@@ -2473,15 +2289,34 @@
   (function() {
     const SUPABASE_URL = 'https://epurodwmtnwasgjwsdwy.supabase.co';
     const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwdXJvZHdtdG53YXNnandzZHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3NTMwMTIsImV4cCI6MjA5ODMyOTAxMn0.l4OwPyyUYF_BxGefFzKMi_NioQuhw7sYm_bm19eHDH0';
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
-    const ADMIN_USER = 'waxpacksandthrowbacks';
-    const ADMIN_PASS = '199centralave$';
+    // Read-only. The anon key is public by design; the database only allows SELECT for it (see supabase-readonly.sql).
+    async function q(table, query) {
+      try {
+        const r = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?' + query, {
+          headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON },
+          credentials: 'omit', referrerPolicy: 'no-referrer'
+        });
+        if (!r.ok) return { data: null, error: r.status };
+        return { data: await r.json(), error: null };
+      } catch (e) { return { data: null, error: e }; }
+    }
+    // Escape anything that came from the database before it goes into HTML.
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+    }
+    // Only allow http(s) or same-site relative image URLs.
+    function safeUrl(u) {
+      u = String(u || '').trim();
+      if (/^https:\/\//i.test(u) || /^[\w.\/-]+$/.test(u)) return esc(u);
+      return '';
+    }
+    function safeColor(c) { return /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#E8500A'; }
 
     /* ── LOAD EVENTS ── */
     async function loadEvents() {
       const grid   = document.getElementById('eventsGrid');
       const toggle = document.getElementById('eventsToggle');
-      const { data, error } = await sb.from('wpt_events').select('*').eq('active', true).order('sort_order').order('id');
+      const { data, error } = await q('wpt_events', 'select=*&active=eq.true&order=sort_order.asc,id.asc');
       if (error || !data || !data.length) {
         grid.innerHTML = '<div style="color:#aaa;font-size:0.9rem;padding:2rem 0;">No upcoming events. Check back soon!</div>';
         toggle.style.display = 'none';
@@ -2495,11 +2330,11 @@
         const month = parts[0] || '';
         const day   = parts[1] || '';
         return `<div class="event-card${compact ? ' event-compact' : ''}">
-          <div class="event-date"><span class="month">${month}</span><span class="day">${day}</span></div>
-          <h3>${ev.title}</h3>
-          ${ev.time ? `<div style="font-size:0.8rem;color:var(--teal);margin-bottom:0.4rem;">${ev.time}</div>` : ''}
-          ${!compact ? `<p>${ev.description || ''}</p>` : ''}
-          ${ev.badge ? `<span class="event-tag" style="background:${ev.badge_color||'#E8500A'}">${ev.badge}</span>` : ''}
+          <div class="event-date"><span class="month">${esc(month)}</span><span class="day">${esc(day)}</span></div>
+          <h3>${esc(ev.title)}</h3>
+          ${ev.time ? `<div style="font-size:0.8rem;color:var(--teal);margin-bottom:0.4rem;">${esc(ev.time)}</div>` : ''}
+          ${!compact ? `<p>${esc(ev.description)}</p>` : ''}
+          ${ev.badge ? `<span class="event-tag" style="background:${safeColor(ev.badge_color)}">${esc(ev.badge)}</span>` : ''}
         </div>`;
       }
 
@@ -2563,8 +2398,8 @@
         `<div class="madden-stat"><span class="madden-stat-label">${k}</span><span class="madden-stat-val">${v}</span></div>`
       ).join('');
       const photo = s.photo_url
-        ? `<img class="madden-photo" src="${s.photo_url}" alt="${displayName}" loading="lazy" />`
-        : `<div class="madden-photo-placeholder">${s.photo_emoji || '🧢'}</div>`;
+        ? `<img class="madden-photo" src="${safeUrl(s.photo_url)}" alt="${esc(displayName)}" loading="lazy" />`
+        : `<div class="madden-photo-placeholder">${esc(s.photo_emoji || '🧢')}</div>`;
       return `<div class="staff-card ${isOwner ? 'owner-card' : 'assoc-card'}">
         <div class="madden-inner">
           <div class="madden-top">
@@ -2576,8 +2411,8 @@
           </div>
           ${photo}
           <div class="madden-info">
-            <div class="madden-name">${displayName}</div>
-            <div class="madden-pos">${s.role || 'Card Expert'}</div>
+            <div class="madden-name">${esc(displayName)}</div>
+            <div class="madden-pos">${esc(s.role || 'Card Expert')}</div>
             <div class="madden-divider"></div>
             <div class="madden-stats">${statsHtml}</div>
           </div>
@@ -2587,13 +2422,13 @@
 
     async function loadStaff() {
       const grid = document.getElementById('staffCarousel');
-      const { data, error } = await sb.from('wpt_staff').select('*').order('sort_order').order('id');
+      const { data, error } = await q('wpt_staff', 'select=*&order=sort_order.asc,id.asc');
       if (error || !data || !data.length) {
         grid.innerHTML = '<div style="color:#aaa;padding:2rem;">Coming Soon</div>';
         return;
       }
       const kelley = { name: 'Kelley', role: 'Store Manager', photo_url: 'Kelley.jpeg' };
-      const dan2   = { name: 'Dan2',   role: 'Associate',     photo_url: 'dan2.jpeg' };
+      const dan2   = { name: 'Dan2',   role: 'Associate',     photo_url: 'Dan2.jpeg' };
       const allStaff = [...data, kelley, dan2];
       grid.innerHTML = allStaff.map(buildStaffCard).join('');
       startStaffCarousel();
@@ -2667,15 +2502,15 @@
     /* ── LOAD GALLERY ── */
     async function loadGallery() {
       const track = document.getElementById('galleryTrack');
-      const { data, error } = await sb.from('wpt_gallery').select('*').order('sort_order').order('created_at', { ascending: false }).limit(12);
+      const { data, error } = await q('wpt_gallery', 'select=*&order=sort_order.asc,created_at.desc&limit=12');
       if (error || !data || !data.length) return;
       track.innerHTML = data.map(g => `
-        <div class="insta-card" data-url="${g.url}" data-caption="${(g.caption||'').replace(/"/g,'&quot;')}" style="cursor:pointer;">
+        <div class="insta-card" data-url="${safeUrl(g.url)}" data-caption="${esc(g.caption)}" style="cursor:pointer;">
           <div class="insta-img" style="background:#111;">
-            <img src="${g.url}" alt="${g.caption||''}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+            <img src="${safeUrl(g.url)}" alt="${esc(g.caption)}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
             <div class="insta-overlay"><span>View Photo</span></div>
           </div>
-          ${g.caption ? `<div class="insta-caption"><p>${g.caption}</p></div>` : ''}
+          ${g.caption ? `<div class="insta-caption"><p>${esc(g.caption)}</p></div>` : ''}
         </div>`).join('');
       track.querySelectorAll('.insta-card[data-url]').forEach(card => {
         card.addEventListener('click', () => openLightbox(card.dataset.url, card.dataset.caption));
@@ -2745,327 +2580,20 @@
     loadGallery();
     loadHours();
 
-    /* ── ADMIN TRIGGER ── */
-    let tapCount = 0, tapTimer;
-    document.querySelector('.nav-logo')?.addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
-      if (tapCount >= 5) { tapCount = 0; openAdmin(); }
-    });
-    document.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && e.key === 'L') openAdmin();
-    });
-
-    function openAdmin() {
-      document.getElementById('admin-overlay').classList.add('open');
-    }
-    function closeAdmin() {
-      document.getElementById('admin-overlay').classList.remove('open');
-      // Always reset to login screen on close
-      document.getElementById('admin-login').style.display = '';
-      document.getElementById('admin-main').style.display = 'none';
-      document.getElementById('admin-email').value = '';
-      document.getElementById('admin-password').value = '';
-      document.getElementById('admin-login-err').textContent = '';
-    }
-    document.getElementById('admin-close').addEventListener('click', closeAdmin);
-    document.getElementById('admin-overlay').addEventListener('click', e => {
-      if (e.target === document.getElementById('admin-overlay')) closeAdmin();
-    });
-
-    /* ── LOGIN ── */
-    document.getElementById('admin-login-btn').addEventListener('click', () => {
-      const user  = document.getElementById('admin-email').value.trim();
-      const pass  = document.getElementById('admin-password').value;
-      const errEl = document.getElementById('admin-login-err');
-      errEl.textContent = '';
-      if (user !== ADMIN_USER || pass !== ADMIN_PASS) { errEl.textContent = 'Incorrect username or password.'; return; }
-      document.getElementById('admin-login').style.display = 'none';
-      document.getElementById('admin-main').style.display = 'flex';
-      loadAdminGallery();
-      loadAdminStaff();
-      loadAdminEvents();
-    });
-
-    /* ── TABS ── */
-    document.querySelectorAll('.admin-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-        if (btn.dataset.tab === 'hours') loadAdminHours();
-      });
-    });
-
-    /* ── ADMIN GALLERY ── */
-    async function loadAdminGallery() {
-      const grid = document.getElementById('adminGalleryGrid');
-      grid.innerHTML = '<span style="color:#aaa;font-size:0.8rem;">Loading...</span>';
-      const { data } = await sb.from('wpt_gallery').select('*').order('sort_order').order('created_at', { ascending: false });
-      if (!data || !data.length) { grid.innerHTML = '<span style="color:#aaa;font-size:0.8rem;">No photos yet.</span>'; return; }
-      grid.innerHTML = data.map((g, i) => `
-        <div class="gai-thumb" data-id="${g.id}">
-          <img src="${g.url}" alt="${g.caption||''}" />
-          <input class="gai-order-input" type="number" min="0" value="${g.sort_order ?? i}" title="Display order" />
-          <button class="gai-del" data-id="${g.id}">&#x2715;</button>
-        </div>`).join('');
-      grid.querySelectorAll('.gai-del').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (!confirm('Delete this photo?')) return;
-          await sb.from('wpt_gallery').delete().eq('id', btn.dataset.id);
-          loadAdminGallery(); loadGallery();
-        });
-      });
-    }
-
-    document.getElementById('gal-save-order-btn').addEventListener('click', async () => {
-      const status = document.getElementById('gal-order-status');
-      status.style.color = '#333'; status.textContent = 'Saving...';
-      const thumbs = document.querySelectorAll('#adminGalleryGrid .gai-thumb');
-      const updates = Array.from(thumbs).map(t => ({
-        id: parseInt(t.dataset.id),
-        sort_order: parseInt(t.querySelector('.gai-order-input').value) || 0
-      }));
-      for (const u of updates) {
-        await sb.from('wpt_gallery').update({ sort_order: u.sort_order }).eq('id', u.id);
-      }
-      status.style.color = 'green'; status.textContent = 'Order saved!';
-      setTimeout(() => status.textContent = '', 2500);
-      loadGallery();
-    });
-
-    document.getElementById('gal-upload-btn').addEventListener('click', async () => {
-      const fileEl   = document.getElementById('gal-file');
-      const caption  = document.getElementById('gal-caption').value.trim();
-      const category = document.getElementById('gal-category').value;
-      const status   = document.getElementById('gal-status');
-      if (!fileEl.files[0]) { status.style.color = 'red'; status.textContent = 'Select a file.'; return; }
-      status.style.color = '#333'; status.textContent = 'Uploading...';
-      const file = fileEl.files[0];
-      const ext  = file.name.split('.').pop();
-      const path = `gallery/${Date.now()}.${ext}`;
-      const { error: upErr } = await sb.storage.from('wpt-images').upload(path, file);
-      if (upErr) { status.style.color = 'red'; status.textContent = upErr.message; return; }
-      const { data: { publicUrl } } = sb.storage.from('wpt-images').getPublicUrl(path);
-      const { error: dbErr } = await sb.from('wpt_gallery').insert({ url: publicUrl, caption, category });
-      if (dbErr) { status.style.color = 'red'; status.textContent = dbErr.message; return; }
-      status.style.color = 'green'; status.textContent = 'Uploaded!';
-      fileEl.value = ''; document.getElementById('gal-caption').value = '';
-      loadAdminGallery(); loadGallery();
-    });
-
-    /* ── ADMIN STAFF ── */
-    async function loadAdminStaff() {
-      const list = document.getElementById('adminStaffList');
-      list.innerHTML = '<span style="color:#aaa;font-size:0.8rem;">Loading...</span>';
-      const { data } = await sb.from('wpt_staff').select('*').order('sort_order').order('id');
-      if (!data || !data.length) { list.innerHTML = '<span style="color:#aaa;font-size:0.8rem;">No staff yet.</span>'; return; }
-      list.innerHTML = data.map(s => `
-        <div class="admin-card-item">
-          <div class="aci-info">
-            <div class="aci-name">${s.name}</div>
-            <div class="aci-sub">${s.role || ''}</div>
-          </div>
-          <div class="aci-actions">
-            <button class="admin-btn secondary" style="font-size:0.75rem;padding:4px 10px;" data-staff-edit="${s.id}">Edit</button>
-            <button class="admin-btn danger" style="font-size:0.75rem;padding:4px 10px;" data-staff-del="${s.id}">Del</button>
-          </div>
-        </div>`).join('');
-      list.querySelectorAll('[data-staff-del]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (!confirm('Delete staff member?')) return;
-          await sb.from('wpt_staff').delete().eq('id', btn.dataset.staffDel);
-          loadAdminStaff(); loadStaff();
-        });
-      });
-      list.querySelectorAll('[data-staff-edit]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const { data: row } = await sb.from('wpt_staff').select('*').eq('id', btn.dataset.staffEdit).single();
-          if (!row) return;
-          document.getElementById('staff-edit-id').value = row.id;
-          document.getElementById('staff-name').value = row.name || '';
-          document.getElementById('staff-role').value = row.role || '';
-          document.getElementById('staff-bio').value  = row.bio  || '';
-          document.getElementById('staff-specialty').value = row.specialty || '';
-          document.getElementById('staff-icon').value = row.specialty_icon || '';
-          document.getElementById('staff-order').value = row.sort_order || 0;
-          document.getElementById('staff-form-title').textContent = 'Edit Staff Member';
-          document.getElementById('staff-cancel-btn').style.display = '';
-          document.getElementById('tab-staff').scrollTop = 9999;
-        });
-      });
-    }
-
-    document.getElementById('staff-cancel-btn').addEventListener('click', () => {
-      document.getElementById('staff-edit-id').value = '';
-      ['staff-name','staff-role','staff-bio','staff-specialty','staff-icon'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('staff-order').value = 0;
-      document.getElementById('staff-form-title').textContent = 'Add Staff Member';
-      document.getElementById('staff-cancel-btn').style.display = 'none';
-    });
-
-    document.getElementById('staff-save-btn').addEventListener('click', async () => {
-      const status = document.getElementById('staff-status');
-      const editId = document.getElementById('staff-edit-id').value;
-      const name   = document.getElementById('staff-name').value.trim();
-      if (!name) { status.style.color='red'; status.textContent='Name required.'; return; }
-      status.style.color = '#333'; status.textContent = 'Saving...';
-      let photo_url = null;
-      const photoFile = document.getElementById('staff-photo-file').files[0];
-      if (photoFile) {
-        const ext  = photoFile.name.split('.').pop();
-        const path = `staff/${Date.now()}.${ext}`;
-        const { error: upErr } = await sb.storage.from('wpt-images').upload(path, photoFile);
-        if (upErr) { status.style.color='red'; status.textContent=upErr.message; return; }
-        photo_url = sb.storage.from('wpt-images').getPublicUrl(path).data.publicUrl;
-      }
-      const payload = {
-        name,
-        role: document.getElementById('staff-role').value.trim(),
-        bio:  document.getElementById('staff-bio').value.trim(),
-        specialty: document.getElementById('staff-specialty').value.trim(),
-        specialty_icon: document.getElementById('staff-icon').value.trim() || '⭐',
-        sort_order: parseInt(document.getElementById('staff-order').value) || 0,
-        ...(photo_url ? { photo_url } : {})
-      };
-      let err;
-      if (editId) {
-        ({ error: err } = await sb.from('wpt_staff').update(payload).eq('id', editId));
-      } else {
-        ({ error: err } = await sb.from('wpt_staff').insert(payload));
-      }
-      if (err) { status.style.color='red'; status.textContent=err.message; return; }
-      status.style.color='green'; status.textContent='Saved!';
-      document.getElementById('staff-cancel-btn').click();
-      document.getElementById('staff-photo-file').value = '';
-      loadAdminStaff(); loadStaff();
-    });
-
-    /* ── ADMIN EVENTS ── */
-    async function loadAdminEvents() {
-      const list = document.getElementById('adminEventsList');
-      list.innerHTML = '<span style="color:#aaa;font-size:0.8rem;">Loading...</span>';
-      const { data } = await sb.from('wpt_events').select('*').order('sort_order').order('id');
-      if (!data || !data.length) { list.innerHTML = '<span style="color:#aaa;font-size:0.8rem;">No events yet.</span>'; return; }
-      list.innerHTML = data.map(ev => `
-        <div class="admin-card-item">
-          <div class="aci-info">
-            <div class="aci-name">${ev.title}</div>
-            <div class="aci-sub">${ev.date || ''} ${ev.time || ''} ${ev.active ? '' : '(inactive)'}</div>
-          </div>
-          <div class="aci-actions">
-            <button class="admin-btn secondary" style="font-size:0.75rem;padding:4px 10px;" data-ev-edit="${ev.id}">Edit</button>
-            <button class="admin-btn danger" style="font-size:0.75rem;padding:4px 10px;" data-ev-del="${ev.id}">Del</button>
-          </div>
-        </div>`).join('');
-      list.querySelectorAll('[data-ev-del]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (!confirm('Delete event?')) return;
-          await sb.from('wpt_events').delete().eq('id', btn.dataset.evDel);
-          loadAdminEvents(); loadEvents();
-        });
-      });
-      list.querySelectorAll('[data-ev-edit]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const { data: row } = await sb.from('wpt_events').select('*').eq('id', btn.dataset.evEdit).single();
-          if (!row) return;
-          document.getElementById('event-edit-id').value = row.id;
-          document.getElementById('event-title').value = row.title || '';
-          document.getElementById('event-date').value  = row.date  || '';
-          document.getElementById('event-time').value  = row.time  || '';
-          document.getElementById('event-desc').value  = row.description || '';
-          document.getElementById('event-badge').value = row.badge || '';
-          document.getElementById('event-form-title').textContent = 'Edit Event';
-          document.getElementById('event-cancel-btn').style.display = '';
-          document.getElementById('tab-events').scrollTop = 9999;
-        });
-      });
-    }
-
-    document.getElementById('event-cancel-btn').addEventListener('click', () => {
-      document.getElementById('event-edit-id').value = '';
-      ['event-title','event-date','event-time','event-desc','event-badge'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('event-form-title').textContent = 'Add Event';
-      document.getElementById('event-cancel-btn').style.display = 'none';
-    });
-
-    document.getElementById('event-save-btn').addEventListener('click', async () => {
-      const status = document.getElementById('event-status');
-      const editId = document.getElementById('event-edit-id').value;
-      const title  = document.getElementById('event-title').value.trim();
-      if (!title) { status.style.color='red'; status.textContent='Title required.'; return; }
-      status.style.color='#333'; status.textContent='Saving...';
-      const payload = {
-        title,
-        date:        document.getElementById('event-date').value.trim(),
-        time:        document.getElementById('event-time').value.trim(),
-        description: document.getElementById('event-desc').value.trim(),
-        badge:       document.getElementById('event-badge').value.trim(),
-        active: true
-      };
-      let err;
-      if (editId) {
-        ({ error: err } = await sb.from('wpt_events').update(payload).eq('id', editId));
-      } else {
-        ({ error: err } = await sb.from('wpt_events').insert(payload));
-      }
-      if (err) { status.style.color='red'; status.textContent=err.message; return; }
-      status.style.color='green'; status.textContent='Saved!';
-      document.getElementById('event-cancel-btn').click();
-      loadAdminEvents(); loadEvents();
-    });
-
     /* ── LOAD HOURS (footer display) ── */
     async function loadHours() {
-      const { data } = await sb.from('wpt_hours').select('*').order('sort_order');
+      const { data } = await q('wpt_hours', 'select=*&order=sort_order.asc');
       if (!data || !data.length) return;
       const body = document.getElementById('hours-body');
       body.innerHTML = data.map(r =>
-        `<div class="hours-row"><span class="day-name">${r.day}</span><span class="time">${r.hours}</span></div>`
+        `<div class="hours-row"><span class="day-name">${esc(r.day)}</span><span class="time">${esc(r.hours)}</span></div>`
       ).join('');
     }
-
-    /* ── ADMIN HOURS ── */
-    const DAYS_DEFAULT = [
-      { day: 'Sunday',    hours: '10 AM – 4 PM' },
-      { day: 'Monday',    hours: '10 AM – 6 PM' },
-      { day: 'Tuesday',   hours: '10 AM – 6 PM' },
-      { day: 'Wednesday', hours: '10 AM – 9 PM' },
-      { day: 'Thursday',  hours: '10 AM – 6 PM' },
-      { day: 'Friday',    hours: '10 AM – 9 PM' },
-      { day: 'Saturday',  hours: '10 AM – 6 PM' },
-    ];
-
-    async function loadAdminHours() {
-      const list = document.getElementById('adminHoursList');
-      const { data } = await sb.from('wpt_hours').select('*').order('sort_order');
-      const rows = (data && data.length) ? data : DAYS_DEFAULT;
-      list.innerHTML = rows.map((r, i) =>
-        `<div class="admin-form-row" style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem;">
-          <label style="width:90px;margin:0;flex-shrink:0;">${r.day}</label>
-          <input type="text" data-day="${r.day}" data-id="${r.id || ''}" value="${r.hours}" style="flex:1;" />
-        </div>`
-      ).join('');
-    }
-
-    document.getElementById('hours-save-btn').addEventListener('click', async () => {
-      const status = document.getElementById('hours-status');
-      status.textContent = 'Saving…'; status.style.color = '#888';
-      const inputs = document.querySelectorAll('#adminHoursList input[data-day]');
-      const rows = Array.from(inputs).map((inp, i) => ({
-        day: inp.dataset.day, hours: inp.value.trim(), sort_order: i + 1
-      }));
-      const { error } = await sb.from('wpt_hours').upsert(rows, { onConflict: 'day' });
-      if (error) { status.style.color = 'red'; status.textContent = error.message; return; }
-      status.style.color = 'green'; status.textContent = 'Saved!';
-      loadHours();
-      setTimeout(() => status.textContent = '', 3000);
-    });
 
   })();
   </script>
+
+  <script src="/cookie-notice.js" defer data-bg="#0D1B2A" data-fg="#ffffff" data-accent="#F5C518" data-accent-fg="#0D1B2A"></script>
 
 </body>
 </html>
