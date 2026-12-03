@@ -1,0 +1,8 @@
+# Wax, Packs, & Throwbacks — static site + content API (functions). Headers/redirects live in _headers / _redirects.
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

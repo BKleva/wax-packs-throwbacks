@@ -1,8 +1,8 @@
--- Wax, Packs, & Throwbacks — make the public (anon) key READ-ONLY.
--- Run once in Supabase → SQL Editor for project epurodwmtnwasgjwsdwy.
--- The website only reads these tables. Until this runs, anyone holding the
--- public anon key (it is visible in every web page by design) can add,
--- change or delete events, staff, photos and hours.
+-- OPTIONAL as of 2026-12-02: the website no longer uses Supabase at all. Its content now
+-- lives in the site's own Netlify storage and is edited in the Shoreworks Portal
+-- (console "WPT Website"). The old Supabase project still accepts writes from its
+-- public anon key, but nothing on the site reads it any more. Pause or delete the
+-- project in Supabase, or run this once in its SQL Editor to make it read-only.
 
 do $$
 declare t text; p record;

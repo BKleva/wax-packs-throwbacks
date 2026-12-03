@@ -1,0 +1,9 @@
+{
+  "name": "wax-packs-throwbacks",
+  "private": true,
+  "type": "module",
+  "description": "Wax, Packs, & Throwbacks website: static pages + content API edited from the Shoreworks Portal",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

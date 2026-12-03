@@ -71,7 +71,6 @@
   <!-- Preconnect to speed up external origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://epurodwmtnwasgjwsdwy.supabase.co" crossorigin />
   <!-- Preload hero background image so it's fetched before CSS applies it -->
   <link rel="preload" href="wpt3.jpeg" as="image" />
   <!-- Non-blocking font load -->
@@ -2075,7 +2074,7 @@
       </div>
       <div class="staff-carousel-wrap">
         <div class="staff-grid" id="staffCarousel">
-          <!-- loaded from Supabase -->
+          <!-- loaded from /api/content -->
         </div>
       </div>
       <div class="staff-carousel-controls">
@@ -2284,21 +2283,15 @@
     });
   </script>
 
-  <!-- SUPABASE + DYNAMIC DATA + ADMIN PANEL -->
+  <!-- DYNAMIC DATA (from /api/content) -->
   <script>
   (function() {
-    const SUPABASE_URL = 'https://epurodwmtnwasgjwsdwy.supabase.co';
-    const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwdXJvZHdtdG53YXNnandzZHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3NTMwMTIsImV4cCI6MjA5ODMyOTAxMn0.l4OwPyyUYF_BxGefFzKMi_NioQuhw7sYm_bm19eHDH0';
-    // Read-only. The anon key is public by design; the database only allows SELECT for it (see supabase-readonly.sql).
-    async function q(table, query) {
-      try {
-        const r = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?' + query, {
-          headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON },
-          credentials: 'omit', referrerPolicy: 'no-referrer'
-        });
-        if (!r.ok) return { data: null, error: r.status };
-        return { data: await r.json(), error: null };
-      } catch (e) { return { data: null, error: e }; }
+    // Content comes from this site's own read-only API (edited in the Shoreworks Portal).
+    const contentP = fetch('/api/content', { credentials: 'omit' })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    async function q(list) {
+      const c = await contentP;
+      return c && Array.isArray(c[list]) ? { data: c[list], error: null } : { data: null, error: true };
     }
     // Escape anything that came from the database before it goes into HTML.
     function esc(v) {
@@ -2316,7 +2309,7 @@
     async function loadEvents() {
       const grid   = document.getElementById('eventsGrid');
       const toggle = document.getElementById('eventsToggle');
-      const { data, error } = await q('wpt_events', 'select=*&active=eq.true&order=sort_order.asc,id.asc');
+      const { data, error } = await q('events');
       if (error || !data || !data.length) {
         grid.innerHTML = '<div style="color:#aaa;font-size:0.9rem;padding:2rem 0;">No upcoming events. Check back soon!</div>';
         toggle.style.display = 'none';
@@ -2391,14 +2384,14 @@
 
     function buildStaffCard(s) {
       if (s.name === 'Aiden') s = { ...s, name: 'Aidan' };
-      const displayName = s.name === 'Dan2' ? 'Dan' : s.name;
+      const displayName = String(s.name || '').replace(/\d+$/, '');
       const isOwner = (s.role || '').toLowerCase().includes('owner');
       const accs = MADDEN_ACCOLADES[s.name] || { tier: isOwner ? 'OWNER' : 'ASSOCIATE', stats: [['HYPE','99'],['KNOW','99'],['DEAL','99'],['VIBE','99']] };
       const statsHtml = accs.stats.map(([k,v]) =>
         `<div class="madden-stat"><span class="madden-stat-label">${k}</span><span class="madden-stat-val">${v}</span></div>`
       ).join('');
-      const photo = s.photo_url
-        ? `<img class="madden-photo" src="${safeUrl(s.photo_url)}" alt="${esc(displayName)}" loading="lazy" />`
+      const photo = s.photo
+        ? `<img class="madden-photo" src="${safeUrl(s.photo)}" alt="${esc(displayName)}" loading="lazy" />`
         : `<div class="madden-photo-placeholder">${esc(s.photo_emoji || '🧢')}</div>`;
       return `<div class="staff-card ${isOwner ? 'owner-card' : 'assoc-card'}">
         <div class="madden-inner">
@@ -2422,15 +2415,12 @@
 
     async function loadStaff() {
       const grid = document.getElementById('staffCarousel');
-      const { data, error } = await q('wpt_staff', 'select=*&order=sort_order.asc,id.asc');
+      const { data, error } = await q('staff');
       if (error || !data || !data.length) {
         grid.innerHTML = '<div style="color:#aaa;padding:2rem;">Coming Soon</div>';
         return;
       }
-      const kelley = { name: 'Kelley', role: 'Store Manager', photo_url: 'Kelley.jpeg' };
-      const dan2   = { name: 'Dan2',   role: 'Associate',     photo_url: 'Dan2.jpeg' };
-      const allStaff = [...data, kelley, dan2];
-      grid.innerHTML = allStaff.map(buildStaffCard).join('');
+      grid.innerHTML = data.map(buildStaffCard).join('');
       startStaffCarousel();
     }
 
@@ -2502,12 +2492,12 @@
     /* ── LOAD GALLERY ── */
     async function loadGallery() {
       const track = document.getElementById('galleryTrack');
-      const { data, error } = await q('wpt_gallery', 'select=*&order=sort_order.asc,created_at.desc&limit=12');
+      const { data, error } = await q('gallery');
       if (error || !data || !data.length) return;
       track.innerHTML = data.map(g => `
-        <div class="insta-card" data-url="${safeUrl(g.url)}" data-caption="${esc(g.caption)}" style="cursor:pointer;">
+        <div class="insta-card" data-url="${safeUrl(g.photo)}" data-caption="${esc(g.caption)}" style="cursor:pointer;">
           <div class="insta-img" style="background:#111;">
-            <img src="${safeUrl(g.url)}" alt="${esc(g.caption)}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+            <img src="${safeUrl(g.photo)}" alt="${esc(g.caption)}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
             <div class="insta-overlay"><span>View Photo</span></div>
           </div>
           ${g.caption ? `<div class="insta-caption"><p>${esc(g.caption)}</p></div>` : ''}
@@ -2582,7 +2572,7 @@
 
     /* ── LOAD HOURS (footer display) ── */
     async function loadHours() {
-      const { data } = await q('wpt_hours', 'select=*&order=sort_order.asc');
+      const { data } = await q('hours');
       if (!data || !data.length) return;
       const body = document.getElementById('hours-body');
       body.innerHTML = data.map(r =>
